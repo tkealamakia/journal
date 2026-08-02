@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-nav" th:fragment="nav">
+    <div class="site-nav__inner">
+        <a th:href="@{/}" class="site-nav__title">Journal</a>
+        <nav class="site-nav__links">
+            <a th:href="@{/entry/new}">+ New Entry</a>
+            <a th:href="@{/search}">Search</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

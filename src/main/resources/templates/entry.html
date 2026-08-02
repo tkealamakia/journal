@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${displayDate} + ' - Journal'">Journal</title>
+    <div th:replace="~{fragments/head :: common}"></div>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page page--wide">
+    <a class="back-link" th:href="@{/calendar/{y}/{m}(y=${calendarYear},m=${calendarMonth})}">&larr; Back to calendar</a>
+
+    <div class="entry-nav">
+        <a th:if="${previousDate != null}" class="entry-nav__link" th:href="@{/entry/{date}(date=${previousDate})}" th:text="'← ' + ${previousDateDisplay}">&larr; Previous entry</a>
+        <span th:unless="${previousDate != null}" class="entry-nav__link entry-nav__link--disabled">&larr; Previous entry</span>
+
+        <a th:if="${nextDate != null}" class="entry-nav__link" th:href="@{/entry/{date}(date=${nextDate})}" th:text="${nextDateDisplay} + ' →'">Next entry &rarr;</a>
+        <span th:unless="${nextDate != null}" class="entry-nav__link entry-nav__link--disabled">Next entry &rarr;</span>
+    </div>
+
+    <h1 th:text="${displayDate}">Weekday, Month Day, Year</h1>
+
+    <div role="alert" th:if="${error}" th:text="${error}"></div>
+
+    <form class="entry-form" method="post" th:action="@{/entry/{date}(date=${date})}">
+        <textarea name="body" th:text="${body}"></textarea>
+        <div class="entry-form__actions">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <span class="save-confirmation" th:if="${saved}">Saved</span>
+        </div>
+    </form>
+</main>
+<script th:src="@{/js/entry-unsaved-changes.js}"></script>
+</body>
+</html>

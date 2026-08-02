@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${monthName} + ' ' + ${year} + ' - Journal'">Journal</title>
+    <div th:replace="~{fragments/head :: common}"></div>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page page--wide">
+    <div class="calendar-header">
+        <a class="calendar-nav-link" th:href="@{/calendar/{y}/{m}(y=${prevYear},m=${prevMonth})}">&larr; Prev</a>
+        <h1 th:text="${monthName} + ' ' + ${year}">Month Year</h1>
+        <a class="calendar-nav-link" th:href="@{/calendar/{y}/{m}(y=${nextYear},m=${nextMonth})}">Next &rarr;</a>
+    </div>
+
+    <div class="calendar-jump">
+        <select id="year-select" onchange="journalJumpToMonth()">
+            <option th:each="y : ${years}" th:value="${y}" th:text="${y}" th:selected="${y == year}"></option>
+        </select>
+        <select id="month-select" onchange="journalJumpToMonth()">
+            <option th:each="m : ${months}" th:value="${m.value}" th:text="${m.name}" th:selected="${m.value == month}"></option>
+        </select>
+    </div>
+
+    <div class="calendar-grid">
+        <div class="calendar-weekday" th:each="wd : ${weekdays}" th:text="${wd}"></div>
+        <div class="calendar-cell" th:each="cell : ${cells}">
+            <a th:if="${cell.day != null}"
+               th:href="@{/entry/{date}(date=${cell.date})}"
+               th:text="${cell.day}"
+               th:class="${'calendar-day' + (cell.hasEntry ? ' calendar-day--has-entry' : '') + (cell.isToday ? ' calendar-day--today' : '')}"></a>
+        </div>
+    </div>
+</main>
+<script th:inline="javascript">
+    function journalJumpToMonth() {
+        var y = document.getElementById('year-select').value;
+        var m = document.getElementById('month-select').value;
+        window.location.href = '/calendar/' + y + '/' + m;
+    }
+</script>
+</body>
+</html>

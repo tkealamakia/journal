@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Search - Journal</title>
+    <div th:replace="~{fragments/head :: common}"></div>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page page--wide">
+    <a class="back-link" th:href="@{/}">&larr; Back to calendar</a>
+
+    <h1>Search</h1>
+
+    <form class="search-form" method="get" th:action="@{/search}">
+        <input type="search" name="q" th:value="${query}" placeholder="Search your journal…"/>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <ul class="search-results" th:if="${results != null}">
+        <li class="search-result" th:each="result : ${results}">
+            <a th:href="@{/entry/{date}(date=${result.date})}">
+                <span class="search-result__date" th:text="${result.date}"></span>
+                <span class="search-result__snippet" th:text="${result.snippet}"></span>
+            </a>
+        </li>
+    </ul>
+
+    <p th:if="${results != null and #lists.isEmpty(results)}">No entries found.</p>
+</main>
+</body>
+</html>

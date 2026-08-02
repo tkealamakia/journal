@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>New Entry - Journal</title>
+    <div th:replace="~{fragments/head :: common}"></div>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page page--wide">
+    <a class="back-link" th:href="@{/}">&larr; Back to calendar</a>
+
+    <h1>New Entry</h1>
+
+    <div role="alert" th:if="${error}" th:text="${error}"></div>
+
+    <form class="entry-form" method="post" th:action="@{/entry/new}">
+        <label class="field">
+            Date
+            <input type="date" name="date" th:value="${initialDate}"/>
+        </label>
+        <textarea name="body" th:text="${body}"></textarea>
+        <div class="entry-form__actions">
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</main>
+<script th:src="@{/js/entry-unsaved-changes.js}"></script>
+</body>
+</html>
