@@ -225,9 +225,13 @@ select:focus {
 
 .entry-form textarea {
   width: 100%;
-  min-height: 480px;
-  line-height: 1.7;
-  font-size: 1.1rem;
+  min-height: 600px;
+  line-height: 1.3;
+  font-family: Monaco, "SF Mono", Menlo, monospace;
+  font-size: 18px;
+  color: #c9c9c9;
+  background: #0c0c0c;
+  border-color: #333;
 }
 
 .entry-form__actions {

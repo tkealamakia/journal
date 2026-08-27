@@ -16,6 +16,9 @@
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
 
+    <p class="search-results__count" th:if="${results != null and not #lists.isEmpty(results)}"
+       th:text="${#lists.size(results)} + ' result' + (${#lists.size(results)} == 1 ? '' : 's')"></p>
+
     <ul class="search-results" th:if="${results != null}">
         <li class="search-result" th:each="result : ${results}">
             <a th:href="@{/entry/{date}(date=${result.date})}">
